@@ -11,7 +11,7 @@ coverAlt: 'An open palm gesture makes the on-screen avatar wave'
 tags: ['Jetson Orin', 'TensorRT', 'C++', 'Vulkan', 'PyTorch', 'ONNX', 'Pruning', 'FP16 / INT8', 'NPU']
 metrics:
   - { value: '5 models', label: 'One real-time C++ pipeline' }
-  - { value: '30 fps', label: 'Face detection & recognition' }
+  - { value: '73.9% → 99.6%', label: 'Two-hand gestures with every hand found' }
   - { value: '−27.5%', label: 'Detector parameters, same accuracy' }
   - { value: '~3× faster', label: 'Frame conversion with Vulkan' }
 ---
@@ -55,7 +55,7 @@ Removed two of six blocks in the last backbone stage, chosen by BatchNorm scale,
 | Base | 631 K | 91.08 | 88.66 | 69.85 | 1.353 ms |
 | **Pruned** | **458 K** | **91.11** | **88.69** | **69.63** | **1.312 ms** |
 
-Parameters dropped 27.5% for a cost of about 0.2 on small faces. Large, clear faces, which is what a door camera sees, were unaffected. I also confirmed the graph has no operators that would be a problem for an NPU compiler once the input shape is fixed.
+Parameters dropped 27.5% for a cost of about 0.2 points on small faces. Large, clear faces, which is what a door camera sees, were unaffected. I also confirmed the graph has no operators that would be a problem for an NPU compiler once the input shape is fixed.
 
 ### Hand detector: fixing two-hand gestures
 
@@ -103,7 +103,7 @@ FP16 is what ships. INT8 was faster but not usable for these two models.
   <img src="/projects/cv-model-optimization/face-detection.jpg" alt="Face detection with five landmarks on a live camera frame" />
   <img src="/projects/cv-model-optimization/face-recognition.jpg" alt="Face recognition labelling an enrolled person with similarity 0.93" />
 </div>
-<p class="cap">Face detection with 5 landmarks (left) and recognition of an enrolled person at 0.93 similarity (right). Both at 30 fps.</p>
+<p class="cap">Face detection with 5 landmarks (left) and recognition of an enrolled person at 0.93 similarity (right).</p>
 
 **Face recognition.** Faces are aligned on 5 landmarks and matched to a gallery by cosine similarity. A person can be enrolled from photos, or by double-clicking their face on the live view.
 
