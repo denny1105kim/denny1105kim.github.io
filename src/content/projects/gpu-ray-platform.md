@@ -1,18 +1,18 @@
 ---
 title: 'Heterogeneous GPU Platform'
 subtitle: 'Kubernetes · KubeRay Platform'
-description: 'One Kubernetes + KubeRay cluster for training and LLMs across 3 DGX and 4 Jetson nodes.'
+description: 'One Kubernetes + KubeRay cluster across 3 DGX and 4 Jetson nodes, and the measurements that made distributed training on it worth running.'
 period: 'Aug 2025 — Present'
 kind: 'Company · Solo'
 featured: true
 order: 2
 cover: '/projects/gpu-ray-platform/architecture.svg'
 coverAlt: 'DGX and Jetson nodes connected with Kubernetes and KubeRay'
-tags: ['Kubernetes', 'k3s', 'KubeRay', 'Ray Train', 'MLflow', 'Prometheus', 'Grafana', 'LoRA']
+tags: ['Kubernetes', 'k3s', 'KubeRay', 'Ray Train', 'PyTorch DDP', 'MLflow', 'Prometheus', 'Grafana', 'LoRA']
 metrics:
-  - { value: '7 GPUs → 1', label: 'Nodes unified into one cluster' }
-  - { value: 'DGX ×3', label: 'Parallel LLM serving · LoRA' }
-  - { value: 'Jetson ×4', label: 'Edge training · inference' }
+  - { value: '7 nodes → 1', label: '3 DGX Spark + 4 Jetson in one cluster' }
+  - { value: '2.59×', label: 'Training throughput on 3 DGX (86.5% efficiency)' }
+  - { value: '66% → 29%', label: 'Share of step time spent on communication' }
   - { value: '1 module', label: 'Shared job launch convention' }
 ---
 
@@ -20,30 +20,57 @@ metrics:
 
 ![Platform architecture](/projects/gpu-ray-platform/architecture.svg)
 
+The company's GPUs sat on separate machines, each used in its own way. I connected the x86 master, three DGX Spark (GB10) and four Jetson boards into one cluster, so anyone can submit and track training jobs the same way. I built it alone and still maintain it.
 
-Connected the company's x86, DGX GB10 and Jetson GPUs into one cluster so that anyone can submit and track training jobs the same way. The platform is continuously updated and maintained.
+## Getting Jetson into the cluster
 
-## What I did
+- Standard Kubernetes with Calico did not work: the Jetson (Tegra) kernel lacks routing features Calico needs. I moved to **k3s**.
+- Containers could not see the Jetson GPU, because the integrated GPU has no NVML. I generated a **CDI spec** at boot and pointed the container runtime at it.
+- NCCL is not supported on the Tegra driver stack, so distributed training on Jetson uses the **Gloo** backend.
 
-- Set up Kubernetes (k3s), KubeRay, and Ray Jobs / Ray Train
-- Ran LLMs in parallel across 3 DGX nodes and experimented with **LoRA fine-tuning** on in-house domain data
-- Built shared `config.json` / `raylaunch.py` modules to **separate model training code from infrastructure settings**
-- Standardized GPU allocation and checkpoint / artifact storage on shared storage
-- Resolved Jetson (ARM64) GPU runtime, container, and networking compatibility issues
-- Integrated Prometheus / Grafana resource monitoring and MLflow experiment tracking
-- Measured 3-node training throughput and inter-node communication bottlenecks
+## Is distributed training worth it here?
+
+Adding nodes only helps if the time saved on compute is not lost to exchanging gradients. I measured both.
+
+### Jetson: communication dominates
+
+| ImageNet-1k · ResNet18 | Images/s | vs. 1 node |
+|---|---|---|
+| 1 node | 235.0 | 1.00× |
+| 2 nodes | 68.3 | 0.29× |
+| 3 nodes | 67.5 | 0.29× |
+
+Two nodes were slower than one. Accumulating gradients over 8 batches before syncing doubled the 2-node figure, but it stayed below a single node. Conclusion: Jetson is not suited to distributed training.
+
+### DGX: 2.59× on three nodes
+
+The DGX nodes are linked by 1 GbE only, so I cut how often and how much they talk: gradient accumulation with `no_sync`, bf16 autocast, and a bf16 gradient compression hook.
+
+| ViT-B/16 · same total images | Images/s | Speedup | Efficiency |
+|---|---|---|---|
+| 1 node | 87.1 | 1.00× | 100% |
+| 2 nodes | 159.1 | 1.83× | 91.3% |
+| 3 nodes | **226.0** | **2.59×** | **86.5%** |
+
+### Where the step time goes
+
+| Faster R-CNN · per step | Step | Compute | Communication |
+|---|---|---|---|
+| Single node | 0.618 s | 0.618 s | 0% |
+| 2 nodes, no optimization | 1.805 s | 0.618 s | 66% |
+| 2 nodes, compression + accumulation | **0.870 s** | 0.618 s | **29%** |
+
+Accumulation changes the number of parameter updates per epoch, so I tracked accuracy alongside speed: after 8 epochs the 2-node run reached 55.2 mAP50 against 56.4 on a single node.
+
+## Running the platform
+
+- Shared `config.json` / `raylaunch.py` modules **separate model training code from infrastructure settings**
+- GPU allocation and checkpoint / artifact storage standardized on shared storage
+- Prometheus / Grafana resource monitoring and MLflow experiment tracking
+- Tested splitting an LLM too large for one node's 128 GB across the three DGX nodes, and LoRA fine-tuning on in-house data
 
 ![Ray dashboard — node and resource status](/projects/gpu-ray-platform/cluster.png)
 *Ray dashboard: node and CPU / GPU resource status.*
 
 ![Ray dashboard — job list](/projects/gpu-ray-platform/jobs.png)
 *Training jobs submitted through the Ray Jobs API.*
-
-## Before → After
-
-| Before | After |
-|---|---|
-| Runtime settings differed across GPU types and ARM64 | Standardized job submission and resource usage on Ray |
-| Each training run launched and saved results differently | Shared module and checkpoint path convention |
-| Job status and results tracked in scattered places | Unified status and experiment history in Grafana and MLflow |
-| No environment for domain LLM experiments | In-house domain LLM fine-tuning environment |
