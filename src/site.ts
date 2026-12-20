@@ -37,7 +37,8 @@ export const EXPERIENCE = [
     title: 'Software Engineer (AI Optimized Engineer)',
     items: [
       { period: '2026 —', text: 'Face & hand perception on Jetson: model training, pruning, TensorRT, Vulkan' },
-      { period: '2025 —', text: 'GPU training & LLM platform on Kubernetes · KubeRay (3 DGX + 4 Jetson)' },
+      { period: '2025 —', text: 'GPU training & LLM platform on Kubernetes · KubeRay (3 DGX + 4 Jetson), with a shared job-submission module for the team' },
+      { period: '2026', text: 'Single sign-on across five internal collaboration tools' },
       { period: '2025 – 26', text: 'NPU inference apps on Exynos Auto V920 (ENN SDK, Linux · Android)' },
       { period: '2023 – 25', text: 'Full board porting: U-Boot, Linux kernel and Device Tree bring-up, device driver development and validation' },
       { period: '', text: 'Yocto BSP images and ROS 2 integration for a robot controller' },
@@ -80,8 +81,9 @@ export const SKILLS = [
   { group: 'Languages', items: ['C', 'C++', 'Python'] },
   { group: 'Embedded Linux', items: ['Yocto', 'U-Boot', 'Linux Kernel', 'Device Tree', 'ROS 2'] },
   { group: 'Edge AI', items: ['NPU', 'TensorRT', 'ONNX', 'INT8 · Pruning', 'Vulkan'] },
-  { group: 'ML Infra', items: ['Kubernetes', 'KubeRay · Ray Train', 'MLflow', 'Prometheus · Grafana'] },
-  { group: 'LLM / RAG', items: ['Hybrid RAG (FAISS + BM25)', 'llama.cpp · Ollama', 'LoRA', 'LLM evaluation'] },
+  { group: 'ML Infra', items: ['Kubernetes', 'KubeRay · Ray Train', 'MLflow', 'Prometheus · Grafana', 'ArgoCD'] },
+  { group: 'LLM / RAG', items: ['Hybrid RAG (FAISS + BM25)', 'llama.cpp · Ollama', 'LoRA', 'pgvector', 'LLM evaluation', 'Claude Code · MCP'] },
+  { group: 'Dev Infra', items: ['Docker', 'Gerrit', 'Jenkins', 'Artifactory'] },
 ];
 
 export const EDUCATION = [
