@@ -7,7 +7,7 @@ kind: 'Company · Team of 8'
 featured: true
 order: 1
 cover: '/projects/cv-model-optimization/cover.jpg'
-coverAlt: 'Face recognition running on a Jetson board, with a labelled box around the face'
+coverAlt: 'An open palm gesture makes the on-screen avatar wave'
 tags: ['Jetson Orin', 'TensorRT', 'C++', 'Vulkan', 'PyTorch', 'ONNX', 'Pruning', 'FP16 / INT8', 'NPU']
 metrics:
   - { value: '5 models', label: 'One real-time C++ pipeline' }
@@ -27,11 +27,12 @@ Camera → Face detection → Face recognition
        → Hand detection → Hand pose (21 joints) → Gesture
 ```
 
-<div class="shots">
-  <img src="/projects/cv-model-optimization/face-detection.jpg" alt="Face detection with five landmarks on a live camera frame" />
-  <img src="/projects/cv-model-optimization/face-recognition.jpg" alt="Face recognition labelling an enrolled person with similarity 0.93" />
+<div class="shots three">
+  <img src="/projects/cv-model-optimization/avatar-1.jpg" alt="Avatar app waiting for an OK gesture" />
+  <img src="/projects/cv-model-optimization/avatar-2.jpg" alt="Open palm makes the avatar wave" />
+  <img src="/projects/cv-model-optimization/avatar-3.jpg" alt="Pointing sends the avatar running to that spot" />
 </div>
-<p class="cap">Face detection with 5 landmarks (left) and recognition of an enrolled person at 0.93 similarity (right). Both at 30 fps.</p>
+<p class="cap">Waiting for an owner, palm to wave, point to run.</p>
 
 ## Models
 
@@ -98,16 +99,15 @@ FP16 is what ships. INT8 was faster but not usable for these two models.
 </div>
 <p class="cap">Hand detection (left) and 21-joint pose with gesture labels (right).</p>
 
+<div class="shots">
+  <img src="/projects/cv-model-optimization/face-detection.jpg" alt="Face detection with five landmarks on a live camera frame" />
+  <img src="/projects/cv-model-optimization/face-recognition.jpg" alt="Face recognition labelling an enrolled person with similarity 0.93" />
+</div>
+<p class="cap">Face detection with 5 landmarks (left) and recognition of an enrolled person at 0.93 similarity (right). Both at 30 fps.</p>
+
 **Face recognition.** Faces are aligned on 5 landmarks and matched to a gallery by cosine similarity. A person can be enrolled from photos, or by double-clicking their face on the live view.
 
 **AI avatar.** Five models in one app. Whoever shows OK becomes the owner; the avatar then follows only that person's gestures. All 10 gesture commands worked when tested.
-
-<div class="shots three">
-  <img src="/projects/cv-model-optimization/avatar-1.jpg" alt="Avatar app waiting for an OK gesture" />
-  <img src="/projects/cv-model-optimization/avatar-2.jpg" alt="Open palm makes the avatar wave" />
-  <img src="/projects/cv-model-optimization/avatar-3.jpg" alt="Pointing sends the avatar running to that spot" />
-</div>
-<p class="cap">Waiting for an owner, palm to wave, point to run.</p>
 
 ## Deep dive: Vulkan frame conversion
 
