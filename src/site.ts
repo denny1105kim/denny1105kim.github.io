@@ -5,6 +5,7 @@ export const SITE = {
   nameKo: '김재현',
   shortName: 'Denny Kim',
   title: 'Denny Kim (Jae Hyeon Kim)',
+  headline: 'AI Systems Engineer · On-Device AI / AI Platform',
   role: 'Software Engineer (AI Optimized Engineer)',
   tagline: 'I make AI run on real hardware, from NPU & Jetson inference to GPU training platforms.',
   company: 'CoAsia',
@@ -15,7 +16,7 @@ export const SITE = {
   degreeNote: 'Feb 2027',
   location: 'Hwaseong, South Korea',
   description:
-    'Embedded software engineer turned edge AI engineer — board bring-up and device drivers, on-device inference optimization, and on-premises local LLM & RAG research.',
+    'AI systems engineer: board bring-up and device drivers, on-device inference optimization, GPU training platforms, and local LLM & RAG research.',
   avatar: '/avatar.jpg',
 };
 
