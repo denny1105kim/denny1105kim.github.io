@@ -13,7 +13,7 @@ export const SITE = {
   degree: 'M.S. in Artificial Intelligence',
   school: 'Ajou University',
   schoolUrl: 'https://www.ajou.ac.kr',
-  degreeNote: 'Feb 2027',
+  degreeNote: 'expected Feb 2027',
   location: 'Hwaseong, South Korea',
   description:
     'AI systems engineer: board bring-up and device drivers, on-device inference optimization, GPU training platforms, and local LLM & RAG research.',
@@ -58,7 +58,7 @@ export const PUBLICATION = {
   title: 'Comparing Local LLM and RAG Retrieval Combinations in Closed Networks',
   subtitle: 'Diagnosing embedded software build and runtime errors without sending code outside',
   venue: 'M.S. Thesis · Ajou University · Advisor: Prof. Jaeyoung Choi',
-  status: 'Approved · Feb 2027',
+  status: 'Expected Feb 2027',
   stats: [
     { value: '7,150', label: 'solved cases, from 1.59M public posts' },
     { value: '13', label: 'local LLMs, 3B to 8B' },
@@ -87,7 +87,7 @@ export const SKILLS = [
 export const EDUCATION = [
   {
     period: '2024.03 — 2027.02',
-    title: 'M.S. in Artificial Intelligence',
+    title: 'M.S. in Artificial Intelligence (expected)',
     org: 'Ajou University, Graduate School of ICT',
   },
   {
