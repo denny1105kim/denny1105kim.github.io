@@ -13,7 +13,7 @@ metrics:
   - { value: '7 nodes → 1', label: '3 DGX Spark + 4 Jetson in one cluster' }
   - { value: '2.59×', label: 'Training throughput on 3 DGX (86.5% efficiency)' }
   - { value: '66% → 29%', label: 'Share of step time spent on communication' }
-  - { value: '1 module', label: 'Shared job launch convention' }
+  - { value: '3 files', label: 'Training code, settings, shared module' }
 ---
 
 ## Overview
@@ -62,12 +62,36 @@ The DGX nodes are linked by 1 GbE only, so I cut how often and how much they tal
 
 Accumulation changes the number of parameter updates per epoch, so I tracked accuracy alongside speed: after 8 epochs the 2-node run reached 55.2 mAP50 against 56.4 on a single node.
 
-## Running the platform
+## Making it usable by others
 
-- Shared `config.json` / `raylaunch.py` modules **separate model training code from infrastructure settings**
-- GPU allocation and checkpoint / artifact storage standardized on shared storage
-- Prometheus / Grafana resource monitoring and MLflow experiment tracking
-- Tested splitting an LLM too large for one node's 128 GB across the three DGX nodes, and LoRA fine-tuning on in-house data
+Most people on the team write PyTorch and do not want to learn Ray. So I split every job into three files: the training code, a settings file, and a shared module that hides Ray.
+
+```python
+from settings import raylaunch
+
+cfg = raylaunch.init()                 # reads settings/config.json
+device = cfg.device()
+model = cfg.prepare_model(model)
+
+for epoch in range(epochs):
+    ...                                # plain PyTorch
+    cfg.report(metrics={"epoch": epoch + 1, "loss": loss},
+               checkpoint_state={"model_state_dict": model.state_dict()})
+
+torch.save(model.state_dict(), cfg.output("final_model.pt"))
+
+if __name__ == "__main__":
+    raylaunch.launch(train_func, cfg)
+```
+
+- **One way to submit.** Upload the folder and the job joins a queue. If the GPUs are busy it waits, then runs in order.
+- **One place for results.** Checkpoints and final models are stored per user, project and run, on storage shared by every node.
+- **A guide and a converter.** I wrote the user guide the team works from, and a prompt that turns an existing PyTorch script into this format without touching the model, loss or quantization settings.
+- **Visibility.** Prometheus and Grafana for resource use, MLflow for experiment history.
+
+## Larger models
+
+I also tested splitting an LLM too large for one node's 128 GB across the three DGX nodes, and LoRA fine-tuning on in-house data.
 
 ![Ray dashboard — node and resource status](/projects/gpu-ray-platform/cluster.png)
 *Ray dashboard: node and CPU / GPU resource status.*
