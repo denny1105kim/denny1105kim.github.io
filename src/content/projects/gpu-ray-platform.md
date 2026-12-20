@@ -89,12 +89,19 @@ if __name__ == "__main__":
 - **A guide and a converter.** I wrote the user guide the team works from, and a prompt that turns an existing PyTorch script into this format without touching the model, loss or quantization settings.
 - **Visibility.** Prometheus and Grafana for resource use, MLflow for experiment history.
 
+### The queue in use
+
+Each job takes one GPU. When all three are busy, the next job waits and starts as soon as one frees up. I added a panel to the Ray dashboard that shows who is running what, the position of each waiting job, and a button to cancel it.
+
+![Running jobs and the waiting queue](/projects/gpu-ray-platform/queue.png)
+*Five jobs submitted at once: three run, one per DGX node, and two wait in order.*
+
+![Job list with the reason each job is waiting](/projects/gpu-ray-platform/queue-jobs.png)
+*The job list says why a job has not started yet, here because no GPU is free.*
+
+![GPU utilization and power per node](/projects/gpu-ray-platform/gpu-util.png)
+*Grafana at the same moment. GPU utilization goes from idle to about 96% as the jobs start.*
+
 ## Larger models
 
 I also tested splitting an LLM too large for one node's 128 GB across the three DGX nodes, and LoRA fine-tuning on in-house data.
-
-![Ray dashboard — node and resource status](/projects/gpu-ray-platform/cluster.png)
-*Ray dashboard: node and CPU / GPU resource status.*
-
-![Ray dashboard — job list](/projects/gpu-ray-platform/jobs.png)
-*Training jobs submitted through the Ray Jobs API.*
