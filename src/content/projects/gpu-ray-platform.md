@@ -4,6 +4,7 @@ subtitle: 'Kubernetes · KubeRay Platform'
 description: 'One Kubernetes + KubeRay cluster for training and LLMs across 3 DGX and 4 Jetson nodes.'
 period: 'Aug 2025 — Present'
 kind: 'Company · Solo'
+featured: true
 order: 2
 cover: '/projects/gpu-ray-platform/architecture.svg'
 coverAlt: 'DGX and Jetson nodes connected with Kubernetes and KubeRay'

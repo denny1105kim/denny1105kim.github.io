@@ -6,13 +6,13 @@ export const SITE = {
   shortName: 'Denny Kim',
   title: 'Denny Kim (Jae Hyeon Kim)',
   role: 'Software Engineer (AI Optimized Engineer)',
-  focus: 'AI Platform · On-Device AI',
+  tagline: 'I make AI run on real hardware, from NPU & Jetson inference to GPU training platforms.',
   company: 'CoAsia',
   companyUrl: 'https://www.coasia.com',
   degree: 'M.S. in Artificial Intelligence',
   school: 'Ajou University',
   schoolUrl: 'https://www.ajou.ac.kr',
-  degreeNote: 'Expected Feb 2027 · Thesis under review',
+  degreeNote: 'Feb 2027',
   location: 'Hwaseong, South Korea',
   description:
     'Embedded software engineer turned edge AI engineer — board bring-up and device drivers, on-device inference optimization, and on-premises local LLM & RAG research.',
@@ -30,19 +30,20 @@ export const SOCIALS = {
 
 export const EXPERIENCE = [
   {
-    period: 'Feb 2023 — Present',
+    period: '2023.02 — Present',
     org: 'CoAsia',
     team: 'Solution Development Team',
     title: 'Software Engineer (AI Optimized Engineer)',
     items: [
-      { period: 'Feb 2026 —', text: 'Real-time edge vision on Jetson & NPU, Vulkan shader acceleration to 30 fps' },
-      { period: 'Aug 2025 —', text: 'GPU training & LLM platform on 3 DGX + 4 Jetson nodes' },
-      { period: 'Feb 2025 — Jan 2026', text: 'NPU inference apps on Exynos Auto V920' },
-      { period: 'Dec 2023 — Mar 2025', text: 'Yocto BSP and ROS 2 for a robot controller' },
+      { period: '2026 —', text: 'Face & hand perception on Jetson: model training, pruning, TensorRT, Vulkan' },
+      { period: '2025 —', text: 'GPU training & LLM platform on Kubernetes · KubeRay (3 DGX + 4 Jetson)' },
+      { period: '2025 – 26', text: 'NPU inference apps on Exynos Auto V920 (ENN SDK, Linux · Android)' },
+      { period: '2023 – 25', text: 'Full board porting: U-Boot, Linux kernel and Device Tree bring-up, device driver development and validation' },
+      { period: '', text: 'Yocto BSP images and ROS 2 integration for a robot controller' },
     ],
   },
   {
-    period: 'Apr 2021 — May 2022',
+    period: '2021.04 — 2022.05',
     org: 'KCTECH',
     team: 'Cleaning Mass-Production Engineering Team',
     title: 'Customer Engineer',
@@ -53,44 +54,44 @@ export const EXPERIENCE = [
 ];
 
 export const PUBLICATION = {
-  title:
-    'Local LLM and RAG Configuration for Embedded Build Error Diagnosis in Resource-Constrained On-Premises Closed Networks',
-  venue: 'M.S. Thesis, Dept. of Artificial Intelligence, Graduate School of ICT, Ajou University',
-  advisor: 'Advisor: Prof. Jaeyoung Choi',
-  year: '2026',
-  status: 'Under review',
-  keywords: ['On-Premises', 'Local LLM', 'RAG', 'Embedded Build Error', 'Error Diagnosis'],
-  results: [
-    '7,150-case knowledge base and 13 local LLMs compared',
-    'Hybrid RAG lifts success rate from 22% to 31–33% on unseen errors',
+  title: 'Comparing Local LLM and RAG Retrieval Combinations in Closed Networks',
+  subtitle: 'Diagnosing embedded software build and runtime errors without sending code outside',
+  venue: 'M.S. Thesis · Ajou University · Advisor: Prof. Jaeyoung Choi',
+  status: 'Approved · Feb 2027',
+  stats: [
+    { value: '7,150', label: 'solved cases, from 1.59M public posts' },
+    { value: '13', label: 'local LLMs, 3B to 8B' },
+    { value: '2', label: 'devices: CPU laptop, GPU workstation' },
+  ],
+  findings: [
+    'When a solved case exists, retrieval lifts success to about 90%.',
+    'For errors never seen before, it lifts success from about 23% to 32–34%.',
+    'Retrieval adds under 3% to response time. The model and the device decide the rest.',
+  ],
+  significance: [
+    'Gives teams that cannot use cloud AI a measured basis for choosing a model and retrieval setup per device.',
+    'Separates reusing a known fix from reasoning about a new error, which a single accuracy score hides.',
+    'The question set and grading procedure can be reused to compare future models.',
   ],
 };
 
 export const SKILLS = [
   { group: 'Languages', items: ['C', 'C++', 'Python'] },
-  { group: 'Edge AI', items: ['TensorRT', 'NPU', 'ONNX', 'INT8', 'Vulkan'] },
-  { group: 'ML Infra', items: ['Kubernetes', 'KubeRay', 'MLflow', 'Grafana'] },
-  { group: 'LLM / RAG', items: ['Hybrid RAG (FAISS + BM25)', 'Graph RAG', 'llama.cpp · Ollama', 'LoRA fine-tuning', 'pgvector', 'LLM evaluation'] },
-  { group: 'Embedded', items: ['Yocto', 'Linux Kernel', 'ROS 2'] },
+  { group: 'Embedded Linux', items: ['Yocto', 'U-Boot', 'Linux Kernel', 'Device Tree', 'ROS 2'] },
+  { group: 'Edge AI', items: ['NPU', 'TensorRT', 'ONNX', 'INT8 · Pruning', 'Vulkan'] },
+  { group: 'ML Infra', items: ['Kubernetes', 'KubeRay · Ray Train', 'MLflow', 'Prometheus · Grafana'] },
+  { group: 'LLM / RAG', items: ['Hybrid RAG (FAISS + BM25)', 'llama.cpp · Ollama', 'LoRA', 'LLM evaluation'] },
 ];
 
 export const EDUCATION = [
   {
-    period: 'Mar 2024 — Feb 2027',
-    title: 'M.S. in Artificial Intelligence (expected Feb 2027)',
+    period: '2024.03 — 2027.02',
+    title: 'M.S. in Artificial Intelligence',
     org: 'Ajou University, Graduate School of ICT',
   },
   {
-    period: 'Mar 2012 — Aug 2020',
+    period: '2012.03 — 2020.08',
     title: 'B.S. in Materials Science and Engineering',
     org: 'Jeonbuk National University',
   },
-];
-
-export const ACTIVITIES = [
-  { period: 'Jul — Aug 2026', text: 'Physical AI & Robotics Convergence Program' },
-  { period: 'Oct 2025 — Jan 2026', text: 'AI Master Course (4th cohort) · AI agent-based system development' },
-  { period: 'Aug 2025', text: 'NVIDIA · Mastering LLM Optimization with RAG & Prompt Engineering' },
-  { period: '2024', text: 'Google Python Course' },
-  { period: 'Aug — Nov 2022', text: 'KAIST IDEC Training Program' },
 ];

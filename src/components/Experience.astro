@@ -14,7 +14,7 @@ import { EXPERIENCE } from '../site';
       <ul class="items">
         {e.items.map((it) => (
           <li>
-            {'period' in it && it.period && <span class="ip">{it.period}</span>}
+            {'period' in it && <span class="ip">{it.period}</span>}
             <span>{it.text}</span>
           </li>
         ))}
@@ -30,7 +30,7 @@ import { EXPERIENCE } from '../site';
   .title { color: var(--muted); font-size: 0.88rem; }
   .period { color: var(--faint); font-size: 0.84rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .items { list-style: none; margin: 12px 0 0; padding: 0 0 0 14px; border-left: 1px solid var(--line); display: grid; gap: 7px; }
-  .items li { font-size: 0.89rem; line-height: 1.6; display: grid; grid-template-columns: 146px 1fr; gap: 10px; }
+  .items li { font-size: 0.89rem; line-height: 1.6; display: grid; grid-template-columns: 76px 1fr; gap: 10px; }
   .items li:not(:has(.ip)) { grid-template-columns: 1fr; }
   .ip { color: var(--faint); font-size: 0.8rem; font-variant-numeric: tabular-nums; padding-top: 1px; }
   @media (max-width: 560px) {

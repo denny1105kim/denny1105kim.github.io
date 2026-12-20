@@ -72,12 +72,12 @@ img { max-width: 100%; display: block; }
 
 /* Section rhythm: one spacing scale for every section on the page */
 :root {
-  --section-gap: 96px;
+  --section-gap: 72px;
   --section-head-gap: 24px;
   --header-h: 64px;
 }
 @media (max-width: 600px) {
-  :root { --section-gap: 72px; --section-head-gap: 20px; }
+  :root { --section-gap: 56px; --section-head-gap: 16px; }
 }
 section { margin-top: var(--section-gap); }
 [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
@@ -156,6 +156,11 @@ a.card:hover .arrow { transform: translateX(3px); color: var(--fg); }
   color: var(--faint);
   margin-bottom: 1.4em;
 }
+.prose .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 1.6em 0 0.6em; }
+.prose .shots.three { grid-template-columns: repeat(3, 1fr); }
+.prose .shots img { margin: 0; }
+.prose .cap { text-align: center; font-size: 0.8rem; color: var(--faint); margin-bottom: 1.6em; }
+@media (max-width: 560px) { .prose .shots, .prose .shots.three { grid-template-columns: 1fr; } }
 .prose blockquote {
   margin: 1.5em 0;
   padding-left: 16px;
@@ -177,7 +182,7 @@ a.card:hover .arrow { transform: translateX(3px); color: var(--fg); }
   border: 1px solid var(--line);
   overflow-x: auto;
 }
-.prose table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 1.5em 0; }
+.prose table { width: 100%; font-variant-numeric: tabular-nums; border-collapse: collapse; font-size: 0.9rem; margin: 1.5em 0; }
 .prose th, .prose td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; }
 
 /* Code highlighting for light and dark */

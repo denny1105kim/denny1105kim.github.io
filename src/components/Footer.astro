@@ -1,10 +1,10 @@
 ---
-import { SITE } from '../site';
+import { SITE, SOCIALS } from '../site';
 const year = new Date().getFullYear();
 ---
 <footer class="container">
   <div class="line">
-    <span>© {year} {SITE.name}</span>
+    <span>© {year} {SITE.name}{SOCIALS.email && <> · <a href={`mailto:${SOCIALS.email}`} class="link">{SOCIALS.email}</a></>}</span>
     <a href="#" class="link">back to top ↑</a>
   </div>
 </footer>
@@ -13,6 +13,8 @@ const year = new Date().getFullYear();
   .line {
     display: flex;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 16px;
     padding-top: 20px;
     border-top: 1px solid var(--line);
     font-size: 0.8rem;
